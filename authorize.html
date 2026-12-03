@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action https://xwucrekurcljolhtvswx.supabase.co">
+<meta name="robots" content="noindex,nofollow"><title>Authorise ChatGPT</title>
+<body style="font-family:system-ui;max-width:32rem;margin:3rem auto">
+<h2>Authorise ChatGPT: Blueco read-only Xero</h2>
+<p>Read-only access to Xero reports. Enter the passphrase to approve.</p>
+<form id="f" method="post" action="https://xwucrekurcljolhtvswx.supabase.co/functions/v1/xero-ro/authorize">
+<input type="password" name="passphrase" autocomplete="current-password" autofocus style="width:100%;padding:.5rem">
+<p><button>Approve</button></p></form>
+<script>
+// Copy the OAuth request parameters into hidden fields. The server re-validates every one of them (client, redirect URI, PKCE).
+var p = new URLSearchParams(location.search), f = document.getElementById("f");
+["client_id","redirect_uri","response_type","code_challenge","code_challenge_method","state","resource","scope"].forEach(function (k) {
+  if (p.has(k)) { var i = document.createElement("input"); i.type = "hidden"; i.name = k; i.value = p.get(k); f.appendChild(i); }
+});
+</script>
